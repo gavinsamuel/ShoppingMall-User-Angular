@@ -1,0 +1,37 @@
+<div class="login-wrapper">
+    <div class="login-card bubbly">
+        <div class="login-header">
+            <div class="brand">
+                <span class="sparkle">✨</span>
+                <h1 class="logo-text">USER<span>CENTER</span></h1>
+            </div>
+            <p class="tagline">log in to your space</p>
+        </div>
+
+        <form (ngSubmit)="onLogin()" #loginForm="ngForm">
+            <div class="field">
+                <label for="username">username</label>
+                <div class="input-wrap">
+                    <input type="text" id="username" name="username" [(ngModel)]="username" required
+                        placeholder="your username...">
+                </div>
+            </div>
+
+            <div class="field">
+                <label for="password">password</label>
+                <div class="input-wrap">
+                    <input type="password" id="password" name="password" [(ngModel)]="password" required
+                        placeholder="your secret password...">
+                </div>
+            </div>
+
+            <div *ngIf="error()" class="error-badge">
+                {{ error() }} <span>!</span>
+            </div>
+
+            <button type="submit" class="btn login-btn">
+                let's go!
+            </button>
+        </form>
+    </div>
+</div>

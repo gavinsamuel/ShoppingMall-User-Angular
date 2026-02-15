@@ -1,0 +1,54 @@
+<div class="container container-small">
+    <div class="form-card">
+        <header class="form-header">
+            <button class="btn-back" routerLink="/">← Back to list</button>
+            <h1>{{ isEditMode() ? 'Update User' : 'Create New User' }}</h1>
+            <p>Fill in the information below to {{ isEditMode() ? 'update the' : 'add a' }} user.</p>
+        </header>
+
+        <form [formGroup]="userForm" (ngSubmit)="onSubmit()" class="modern-form">
+            <div class="form-group">
+                <label for="name">Full Name</label>
+                <input id="name" type="text" formControlName="name" placeholder="e.g. Gavin"
+                    [class.invalid]="userForm.get('name')?.invalid && userForm.get('name')?.touched">
+                <div class="error-msg" *ngIf="userForm.get('name')?.invalid && userForm.get('name')?.touched">
+                    Name is required (min 2 characters).
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="email">Email Address</label>
+                <input id="email" type="email" formControlName="email" placeholder="gavin@example.com"
+                    [class.invalid]="userForm.get('email')?.invalid && userForm.get('email')?.touched">
+                <div class="error-msg" *ngIf="userForm.get('email')?.invalid && userForm.get('email')?.touched">
+                    Please enter a valid email address.
+                </div>
+            </div>
+
+            <div class="form-group" *ngIf="!isEditMode()">
+                <label for="password">Password</label>
+                <input id="password" type="password" formControlName="password" placeholder="Min 6 characters"
+                    [class.invalid]="userForm.get('password')?.invalid && userForm.get('password')?.touched">
+                <div class="error-msg" *ngIf="userForm.get('password')?.invalid && userForm.get('password')?.touched">
+                    Password must be at least 6 characters.
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="role">User Role</label>
+                <select id="role" formControlName="role">
+                    <option value="CUSTOMER">Customer</option>
+                    <option value="ADMIN">Admin</option>
+                    <option value="VENDOR">Vendor</option>
+                </select>
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="btn btn-primary" [disabled]="submitting()">
+                    {{ submitting() ? 'Saving...' : (isEditMode() ? 'Save Changes' : 'Create User') }}
+                </button>
+                <button type="button" class="btn btn-secondary" routerLink="/">Cancel</button>
+            </div>
+        </form>
+    </div>
+</div>

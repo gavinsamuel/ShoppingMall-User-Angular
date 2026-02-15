@@ -1,0 +1,112 @@
+<nav class="navbar glass" *ngIf="authService.isLoggedIn()">
+  <div class="nav-container">
+    <div class="logo">
+      <span class="logo-icon">✨</span>
+      <span class="logo-text">USER<span>CENTER</span></span>
+    </div>
+    <div class="nav-links">
+      <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">FEEDS</a>
+      <a routerLink="/add" routerLinkActive="active">JOIN</a>
+      <button class="logout-btn" (click)="logout()" title="Logout">
+        LOGOUT
+      </button>
+      <button class="theme-toggle" (click)="toggleTheme()" [title]="isDarkMode() ? 'Light Mode' : 'Dark Mode'">
+        {{ isDarkMode() ? '☀️' : '🌙' }}
+      </button>
+    </div>
+  </div>
+</nav>
+
+<main>
+  <router-outlet></router-outlet>
+</main>
+
+<style>
+  .navbar {
+    padding: 1.2rem 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  .nav-container {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-weight: 900;
+    font-size: 1.5rem;
+    letter-spacing: -1px;
+    color: var(--text-main);
+  }
+
+  .logo span span {
+    color: var(--primary);
+    text-shadow: 2px 2px var(--secondary);
+  }
+
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+  }
+
+  .nav-links a {
+    text-decoration: none;
+    color: var(--text-muted);
+    font-weight: 800;
+    font-size: 0.8rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    transition: all 0.2s;
+  }
+
+  .nav-links a.active {
+    color: var(--primary);
+    border-bottom: 2px solid var(--primary);
+  }
+
+  .theme-toggle {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 1.2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: var(--shadow);
+  }
+
+  .logout-btn {
+    background: transparent;
+    border: 2px solid var(--primary);
+    color: var(--primary);
+    padding: 6px 15px;
+    border-radius: 8px;
+    font-weight: 800;
+    font-size: 0.7rem;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .logout-btn:hover {
+    background: var(--primary);
+    color: white;
+  }
+
+  main {
+    min-height: calc(100vh - 80px);
+  }
+</style>

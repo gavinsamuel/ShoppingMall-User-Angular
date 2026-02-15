@@ -1,0 +1,47 @@
+<div class="container">
+  <header class="list-header">
+    <div class="header-content">
+      <h1>User Directory</h1>
+      <p>Manage your members and their roles in one place.</p>
+    </div>
+    <button class="btn btn-primary" routerLink="/add">
+      <span class="icon">+</span> Add New User
+    </button>
+  </header>
+
+  <div *ngIf="loading()" class="loading-state">
+    <div class="spinner"></div>
+    <p>Loading users...</p>
+  </div>
+
+  <div *ngIf="error()" class="error-banner">
+    {{ error() }}
+  </div>
+
+  <div *ngIf="!loading()" class="user-grid">
+    <div *ngFor="let user of users()" class="user-card">
+      <div class="user-avatar">
+        {{ user.name.charAt(0) }}
+      </div>
+      <div class="user-info">
+        <h3>{{ user.name }}</h3>
+        <p class="email">{{ user.email }}</p>
+        <span class="role-badge" [class]="user.role.toLowerCase()">
+          {{ user.role }}
+        </span>
+      </div>
+      <div class="user-actions">
+        <button class="btn-icon edit" [routerLink]="['/edit', user.userId]" title="Edit">
+          ✎
+        </button>
+        <button class="btn-icon delete" (click)="deleteUser(user.userId)" title="Delete">
+          🗑
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div *ngIf="!loading() && users().length === 0" class="empty-state">
+    <p>No users found. Start by adding a new user!</p>
+  </div>
+</div>
